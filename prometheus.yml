@@ -1,0 +1,21 @@
+scrape_configs:
+  - job_name: "remote-nodes"
+    scrape_interval: 15s
+    static_configs:
+      - targets:
+          - "139.59.236.104:9100"
+        labels:
+          instance: "node-remote-139.59.236.104"
+      - targets:
+          - "14.161.22.78:9100"
+        labels:
+          instance: "node-remote-14.161.22.78"
+          
+  - job_name: 'dcgm-GPU-monitor'
+    scrape_interval: 15s
+    static_configs:
+      - targets:
+          - "14.161.22.78:9400"
+        labels:
+          instance: "node-remote-14.161.22.78"
+          gpu: "true"
